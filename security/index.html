@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Безопасность Antigravity Pool: проверка SHA-256, подпись Ed25519 и SmartScreen</title>
+  <meta name="description" content="Как проверить подлинность ag-pool-setup.exe и agpool.apk по SHA-256 и подписи Ed25519, отпечаток сертификата APK, предупреждение Windows SmartScreen и схема потоков данных.">
+  <link rel="canonical" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">
+  <link rel="alternate" hreflang="ru" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">
+  <link rel="alternate" hreflang="en" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">
+  <link rel="alternate" hreflang="x-default" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Безопасность Antigravity Pool: проверка SHA-256, подпись Ed25519 и SmartScreen">
+  <meta property="og:description" content="Как проверить подлинность ag-pool-setup.exe и agpool.apk по SHA-256 и подписи Ed25519, отпечаток сертификата APK, предупреждение Windows SmartScreen и схема потоков данных.">
+  <meta property="og:url" content="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">
+  <link rel="stylesheet" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Безопасность Antigravity Pool: проверка SHA-256, подпись Ed25519 и SmartScreen", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ru", "url": "https://swaak-serg.github.io/Antigravity-Pool-Pult/security/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/"}, {"@type": "ListItem", "position": 2, "name": "Безопасность", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/security/"}]}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Antigravity Pool &amp; Pult</a>
+      <nav class="nav-links" aria-label="Navigation"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">Запуск в РФ</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">Not Eligible</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">Квоты и 429</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/android/">Android</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Безопасность</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">EN</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a> / <span>Безопасность</span></nav>
+    <h1>Безопасность, проверка <code>SHA-256</code> и подписи <code>Ed25519</code></h1>
+    
+<div class="tldr">
+  <strong>Краткий ответ</strong>
+  Исходный код Antigravity Pool закрыт, поэтому целостность каждой сборки подтверждается криптографически: каждый релиз на GitHub содержит манифест <code>release-manifest.json</code> (размеры и <code>SHA-256</code> обоих файлов) и отсоединённую подпись <code>release-manifest.json.sig</code> алгоритмом <strong>Ed25519</strong>. Клиенты Windows и Android автоматически сверяют эту подпись перед установкой обновлений.
+</div>
+
+<h2>Открытый ключ верификации Ed25519 и отпечаток APK</h2>
+<ul>
+  <li><strong>Публичный ключ Ed25519 (вшит в клиенты):</strong><br><code>dd6a6deaf58b706f1a16ff8460c5ae2dfb44100c0c3a593155e42d0f949137db</code></li>
+  <li><strong>Постоянный SHA-256 отпечаток сертификата подписи <code>agpool.apk</code>:</strong><br><code>44705219b4786ef522904d98b3ab3be8730b418eb7b883bcea8d9551c7aee175</code></li>
+  <li><strong>Официальный источник сборок:</strong> <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases</a></li>
+</ul>
+
+<h2>Проверка SHA-256 на Windows (PowerShell)</h2>
+<pre><code># 1. Посчитать SHA-256 скачанного установщика
+Get-FileHash .\ag-pool-setup.exe -Algorithm SHA256
+
+# 2. Скачать манифест релиза и сравнить хэш
+Invoke-RestMethod "https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/release-manifest.json" | ConvertTo-Json -Depth 5</code></pre>
+
+<h2>Проверка Ed25519-подписи манифеста (Python 3 + PyNaCl / cryptography)</h2>
+<pre><code>python -c "
+import base64, urllib.request
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+base = 'https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/'
+m = urllib.request.urlopen(base + 'release-manifest.json').read()
+s = base64.b64decode(urllib.request.urlopen(base + 'release-manifest.json.sig').read().strip())
+Ed25519PublicKey.from_public_bytes(bytes.fromhex('dd6a6deaf58b706f1a16ff8460c5ae2dfb44100c0c3a593155e42d0f949137db')).verify(s, m)
+print('OK: valid Ed25519 signature')
+"</code></pre>
+
+<h2>Про предупреждение Windows SmartScreen</h2>
+<div class="note">
+  Установщик <code>ag-pool-setup.exe</code> в настоящее время <strong>не подписан коммерческим сертификатом Windows Authenticode (OV/EV)</strong>. Из-за этого Windows Defender SmartScreen может показывать стандартное синее окно «Система Windows защитила ваш компьютер». Перед запуском всегда сверяйте <code>SHA-256</code> файла с подписанным <code>release-manifest.json</code> из официального раздела Releases.
+</div>
+
+<h2>Потоки данных (что хранится локально, а что уходит в сеть)</h2>
+<table>
+  <thead>
+    <tr><th>Данные</th><th>Где хранятся / куда передаются</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Локальные чаты и файлы проектов</strong></td>
+      <td>Хранятся локально на вашем ПК (<code>%USERPROFILE%\.ag-pool\</code>). При подключении Android-пульта просматриваются с телефона через шлюз удалённого подключения.</td>
+    </tr>
+    <tr>
+      <td><strong>OAuth-токены локальных аккаунтов</strong></td>
+      <td>Хранятся локально на ПК в профиле пользователя (при использовании облачного пула — в зашифрованном хранилище <code>TokenVault</code> <code>AES-256-GCM</code> с изоляцией по <code>tenant_id</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Запросы к моделям (промпты)</strong></td>
+      <td>Передаются на API моделей (Google Cloud Code / Antigravity) напрямую через ваш прокси либо через шлюз облачного пула, если подключён внешний ключ.</td>
+    </tr>
+    <tr>
+      <td><strong>Проверка обновлений</strong></td>
+      <td>Запросы к <code>api.github.com</code> / <code>github.com</code> (белый список хостов) и проверка <code>Ed25519</code>-подписи перед скачиванием.</td>
+    </tr>
+    <tr>
+      <td><strong>Счётчики аналитики на сайте</strong></td>
+      <td>На этом сайте нет рекламных трекеров, cookies и счётчиков сбора персональных данных.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Дисклеймер и риски</h2>
+<ul>
+  <li>Проект <strong>Antigravity Pool &amp; Pult</strong> не связан с Google LLC и Anthropic; все товарные знаки принадлежат их правообладателям.</li>
+  <li>Приложение не патчит бинарники Google Antigravity.</li>
+  <li>Работа из неподдерживаемых регионов или ротация аккаунтов может нарушать условия обслуживания (ToS) Google — учитывайте риск ограничения аккаунта.</li>
+</ul>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Antigravity Pool &amp; Pult — независимый сторонний клиентский инструмент. Проект не связан с Google LLC и Anthropic; все товарные знаки принадлежат их правообладателям. Приложение не модифицирует и не патчит бинарные файлы Google Antigravity. Сборки публикуются в официальном репозитории GitHub Releases.</p>
+      <p><a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult">GitHub Repository</a> · <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">Releases</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Security &amp; Ed25519</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

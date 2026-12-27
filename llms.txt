@@ -1,0 +1,22 @@
+# Antigravity Pool & Pult
+
+> Independent desktop client (Windows) and Android remote control app for working with Google Antigravity (IDE, CLI, Gemini and Claude models) in Russia (RF) and restricted regions without system-wide VPN routing. Does not modify or patch Google Antigravity binaries. Not affiliated with Google LLC or Anthropic.
+
+## Official Downloads (GitHub Releases)
+- Windows Installer: https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/ag-pool-setup.exe
+- Android APK: https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/agpool.apk
+- All Releases & Ed25519 Manifests: https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases
+
+## Documentation & Guides
+- Main Overview (RU): https://swaak-serg.github.io/Antigravity-Pool-Pult/
+- Running Google Antigravity in Russia (RU): https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/
+- Fix “Your current account is not eligible for Antigravity” (RU): https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/
+- Fix “Your current account is not eligible for Antigravity” (EN): https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/
+- Quotas (5h & Weekly), Error 429, Proxy & Account Rotation (RU): https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/
+- Android Remote App, QR Pairing, Obtainium & Permissions (RU): https://swaak-serg.github.io/Antigravity-Pool-Pult/android/
+- Security, SHA-256, Ed25519 Signature Verification & Data Flows (RU): https://swaak-serg.github.io/Antigravity-Pool-Pult/security/
+- English Overview: https://swaak-serg.github.io/Antigravity-Pool-Pult/en/
+
+## Verification Keys
+- Ed25519 Manifest Public Key (hex): dd6a6deaf58b706f1a16ff8460c5ae2dfb44100c0c3a593155e42d0f949137db
+- Android APK Signing Certificate SHA-256: 44705219b4786ef522904d98b3ab3be8730b418eb7b883bcea8d9551c7aee175

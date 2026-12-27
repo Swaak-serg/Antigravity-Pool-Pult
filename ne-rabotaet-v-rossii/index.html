@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Antigravity не работает в России — как запустить в РФ без VPN на весь ПК</title>
+  <meta name="description" content="Почему Google Antigravity (антигравити) не работает в России (РФ) и как запустить IDE, CLI и модели Gemini/Claude на Windows без системного VPN на всю ОС.">
+  <link rel="canonical" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">
+  <link rel="alternate" hreflang="ru" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">
+  <link rel="alternate" hreflang="en" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">
+  <link rel="alternate" hreflang="x-default" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Google Antigravity не работает в России — как запустить в РФ без VPN на весь ПК">
+  <meta property="og:description" content="Почему Google Antigravity (антигравити) не работает в России (РФ) и как запустить IDE, CLI и модели Gemini/Claude на Windows без системного VPN на всю ОС.">
+  <meta property="og:url" content="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">
+  <link rel="stylesheet" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Google Antigravity не работает в России: причины и как запустить в РФ", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ru", "url": "https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/"}, {"@type": "ListItem", "position": 2, "name": "Запуск в России", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/"}]}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Antigravity Pool &amp; Pult</a>
+      <nav class="nav-links" aria-label="Navigation"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">Запуск в РФ</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">Not Eligible</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">Квоты и 429</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/android/">Android</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Безопасность</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">EN</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a> / <span>Запуск в России</span></nav>
+    <h1>Google Antigravity не работает в России: причины и как запустить в РФ</h1>
+    
+<div class="tldr">
+  <strong>Краткий ответ</strong>
+  Google Antigravity не заблокирован со стороны РФ — доступ ограничивает сам Google по двум признакам: <strong>IP-адресу</strong> и <strong>стране Google-аккаунта</strong>. Чтобы запустить инструмент на Windows без глобального VPN на всю систему, установите <strong>Antigravity Pool</strong> и выберите один из двух рабочих режимов: локальный прокси со своими аккаунтами подходящего региона либо подключение по внешнему ключу облачного пула.
+</div>
+
+<h2>Почему Google Antigravity не запускается из РФ</h2>
+<ol>
+  <li><strong>Геоограничение по IP:</strong> запросы IDE/CLI к API Google (<code>daily-cloudcode-pa.googleapis.com</code>) с российских IP отклоняются или зависают на авторизации.</li>
+  <li><strong>Регион учётной записи Google:</strong> даже при зарубежном IP аккаунт, привязанный к РФ или РБ, получает ответ <code>UNSUPPORTED_LOCATION</code> и ошибку <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">«Your current account is not eligible for Antigravity»</a>.</li>
+  <li><strong>Жёсткие лимиты моделей:</strong> на одном аккаунте активная сессия быстро исчерпывает 5-часовое или недельное окно — без ротации работа останавливается до сброса таймера.</li>
+</ol>
+
+<h2>Сравнение способов запуска на Windows</h2>
+<table>
+  <thead>
+    <tr><th>Способ</th><th>Плюсы</th><th>Ограничения</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Глобальный VPN на всю систему</strong></td>
+      <td>Не требует отдельных инструментов маршрутизации</td>
+      <td>Влияет на весь трафик ПК (банки, локальные сервисы, скорость); не решает проблему региона РФ-аккаунта и лимитов <code>429</code></td>
+    </tr>
+    <tr>
+      <td><strong>Antigravity Pool + свои аккаунты и прокси</strong></td>
+      <td>Проксируется только трафик Antigravity, видны точные квоты <code>5ч</code>/<code>неделя</code>, работает автопереключение аккаунтов при лимите</td>
+      <td>Нужен собственный прокси и Google-аккаунт с поддерживаемой страной</td>
+    </tr>
+    <tr>
+      <td><strong>Antigravity Pool + внешний ключ облачного пула</strong></td>
+      <td>Не нужен системный VPN на ПК и регистрация зарубежного аккаунта; управление квотами и встроенный чат доступны сразу</td>
+      <td>Внешний ключ подключается внутри приложения</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Пошаговый запуск за 3 шага</h2>
+<ol>
+  <li>Скачайте и установите последнюю версию для Windows: <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/ag-pool-setup.exe"><strong>ag-pool-setup.exe</strong></a> (проверка целостности и подписи — на странице <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Безопасность</a>).</li>
+  <li>Запустите <strong>Antigravity Pool</strong>. Во вкладке <strong>«Система»</strong> при работе со своими аккаунтами укажите адрес локального прокси, затем добавьте аккаунты через Google OAuth — либо подключите внешний ключ облачного пула на главном экране.</li>
+  <li>Откройте Google Antigravity IDE / CLI (приложение автоматически проксирует запросы через локальный шлюз) или работайте напрямую во встроенной вкладке <strong>«Чат»</strong> с проектами и моделями Gemini и Claude.</li>
+</ol>
+
+<div class="cta-row">
+  <a class="btn primary" href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/ag-pool-setup.exe">Скачать ag-pool-setup.exe (Windows)</a>
+  <a class="btn" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">Если видите «account is not eligible»</a>
+</div>
+
+<h2>Частые вопросы</h2>
+<details>
+  <summary>Нужно ли включать системный VPN на весь компьютер?</summary>
+  <p>Нет. При использовании внешнего ключа облачного пула системный VPN на ПК не нужен. При работе со своими аккаунтами Google достаточно прописать прокси только для трафика приложения во вкладке «Система».</p>
+</details>
+<details>
+  <summary>Приложение патчит файлы Google Antigravity?</summary>
+  <p>Нет. Antigravity Pool работает как локальный прокси-шлюз и менеджер квот/аккаунтов и не изменяет бинарные файлы официального клиента.</p>
+</details>
+<details>
+  <summary>Можно ли управлять Antigravity с телефона на Android?</summary>
+  <p>Да. Установите <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/android/">Android-пульт <code>agpool.apk</code></a> и отсканируйте QR-код во вкладке «Удалённое подключение» на ПК.</p>
+</details>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Antigravity Pool &amp; Pult — независимый сторонний клиентский инструмент. Проект не связан с Google LLC и Anthropic; все товарные знаки принадлежат их правообладателям. Приложение не модифицирует и не патчит бинарные файлы Google Antigravity. Сборки публикуются в официальном репозитории GitHub Releases.</p>
+      <p><a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult">GitHub Repository</a> · <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">Releases</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Security &amp; Ed25519</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

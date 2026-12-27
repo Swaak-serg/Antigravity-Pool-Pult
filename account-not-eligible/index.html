@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your current account is not eligible for Antigravity — причины и решение</title>
+  <meta name="description" content="Почему Google Antigravity выдаёт «Your current account is not eligible for Antigravity» (UNSUPPORTED_LOCATION) даже с зарубежным IP и как решить проблему.">
+  <link rel="canonical" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">
+  <link rel="alternate" hreflang="ru" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">
+  <link rel="alternate" hreflang="en" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">
+  <link rel="alternate" hreflang="x-default" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your current account is not eligible for Antigravity — причины и решение">
+  <meta property="og:description" content="Почему Google Antigravity выдаёт «Your current account is not eligible for Antigravity» (UNSUPPORTED_LOCATION) даже с зарубежным IP и как решить проблему.">
+  <meta property="og:url" content="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">
+  <link rel="stylesheet" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ошибка Your current account is not eligible for Antigravity: причины и решение", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ru", "url": "https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/"}, {"@type": "ListItem", "position": 2, "name": "Ошибка account is not eligible", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/"}]}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Antigravity Pool &amp; Pult</a>
+      <nav class="nav-links" aria-label="Navigation"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">Запуск в РФ</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">Not Eligible</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">Квоты и 429</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/android/">Android</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Безопасность</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">EN</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a> / <span>Ошибка account is not eligible</span></nav>
+    <h1>Ошибка «Your current account is not eligible for Antigravity»: причины и решение</h1>
+    
+<div class="tldr">
+  <strong>Краткий ответ</strong>
+  Ошибка <code>Your current account is not eligible for Antigravity</code> означает, что на стороне Google для вашего аккаунта метод <code>loadCodeAssist</code> возвращает статус <code>UNSUPPORTED_LOCATION</code> в поле <code>ineligibleTiers</code>. Причина — страна привязки самого Google-аккаунта (например, РФ или РБ), а не только текущий IP. Поэтому смена IP в одиночку эту ошибку не снимает.
+</div>
+
+<h2>Как проверить причину на своём аккаунте</h2>
+<ol>
+  <li>Откройте <a href="https://policies.google.com/terms" rel="nofollow noopener noreferrer" target="_blank">policies.google.com/terms</a> и пролистайте вниз до строки «Версия для страны». Если там указана Россия или Беларусь — аккаунт находится в неподдерживаемом регионе.</li>
+  <li>На уровне API при авторизации клиент отправляет запрос <code>POST /v1internal:loadCodeAssist</code>. Для аккаунтов из неподдерживаемых стран сервер Google возвращает <code>ineligibleTiers</code> с причиной <code>UNSUPPORTED_LOCATION</code> (или требует верификацию <code>VALIDATION_REQUIRED</code>).</li>
+  <li>Массовые дата-центровые IP (включая публичные прокси и Cloudflare WARP) дополнительно повышают риск статуса <code>VERIFY_REQUIRED</code>.</li>
+</ol>
+
+<h2>Что реально помогает</h2>
+<table>
+  <thead>
+    <tr><th>Вариант</th><th>Суть</th><th>Нюансы</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Смена страны аккаунта Google</strong></td>
+      <td>Официальная заявка в форме ассоциации страны Google</td>
+      <td>Рассматривается не мгновенно и может быть отклонена без подтверждения проживания / платёжного профиля</td>
+    </tr>
+    <tr>
+      <td><strong>2. Отдельный аккаунт поддерживаемого региона + прокси</strong></td>
+      <td>Добавление аккаунта в <strong>Antigravity Pool</strong> с маршрутизацией трафика через стабильный зарубежный прокси</td>
+      <td>В приложении сразу виден статус аккаунта (<code>OK</code> / <code>VERIFY_REQUIRED</code> / <code>COOLDOWN</code>) и квоты <code>5ч</code>/<code>неделя</code></td>
+    </tr>
+    <tr>
+      <td><strong>3. Подключение по внешнему ключу пула</strong></td>
+      <td>Работа через облачный шлюз в <strong>Antigravity Pool</strong> без привязки личного российского аккаунта Google</td>
+      <td>Настройка ключа выполняется прямо в интерфейсе установленного приложения</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="cta-row">
+  <a class="btn primary" href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/ag-pool-setup.exe">Скачать Antigravity Pool (Windows)</a>
+  <a class="btn" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">Полная инструкция по запуску в РФ</a>
+  <a class="btn" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">English version</a>
+</div>
+
+<h2>Частые вопросы</h2>
+<details>
+  <summary>Почему ошибка осталась, даже если я включил зарубежный IP?</summary>
+  <p>Google проверяет не только IP-адрес подключения, но и сохранённую страну учётной записи. Пока страна аккаунта — неподдерживаемый регион, API возвращает <code>UNSUPPORTED_LOCATION</code> независимо от IP.</p>
+</details>
+<details>
+  <summary>Снимает ли Antigravity Pool блокировку с российского аккаунта Google?</summary>
+  <p>Нет. Приложение не патчит бинарники Google и не может изменить страну существующего аккаунта на серверах Google. Оно позволяет работать либо через аккаунты подходящего региона с прокси и ротацией, либо через внешний ключ облачного пула.</p>
+</details>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Antigravity Pool &amp; Pult — независимый сторонний клиентский инструмент. Проект не связан с Google LLC и Anthropic; все товарные знаки принадлежат их правообладателям. Приложение не модифицирует и не патчит бинарные файлы Google Antigravity. Сборки публикуются в официальном репозитории GitHub Releases.</p>
+      <p><a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult">GitHub Repository</a> · <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">Releases</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Security &amp; Ed25519</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

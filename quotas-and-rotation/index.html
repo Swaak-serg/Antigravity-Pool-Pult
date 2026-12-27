@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Квоты Google Antigravity (5ч и неделя), ошибка 429, прокси и ротация аккаунтов</title>
+  <meta name="description" content="Как устроены 5-часовые и недельные лимиты Gemini и Claude в Google Antigravity, реальные замеры ёмкости Google AI Pro (~17.4M / ~43.4M), бонусы Flow, ротация при 429 и калькулятор расхода.">
+  <link rel="canonical" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">
+  <link rel="alternate" hreflang="ru" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">
+  <link rel="alternate" hreflang="en" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">
+  <link rel="alternate" hreflang="x-default" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Квоты Google Antigravity (5ч и неделя), ошибка 429, прокси и ротация аккаунтов">
+  <meta property="og:description" content="Как устроены 5-часовые и недельные лимиты Gemini и Claude в Google Antigravity, реальные замеры ёмкости Google AI Pro (~17.4M / ~43.4M), бонусы Flow, ротация при 429 и калькулятор расхода.">
+  <meta property="og:url" content="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">
+  <link rel="stylesheet" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Квоты Google Antigravity (5ч и неделя), ошибка 429, прокси и ротация аккаунтов", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ru", "url": "https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/"}, {"@type": "ListItem", "position": 2, "name": "Квоты и ротация", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/"}]}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Antigravity Pool &amp; Pult</a>
+      <nav class="nav-links" aria-label="Navigation"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/ne-rabotaet-v-rossii/">Запуск в РФ</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">Not Eligible</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/quotas-and-rotation/">Квоты и 429</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/android/">Android</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Безопасность</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">EN</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Главная</a> / <span>Квоты и ротация</span></nav>
+    <h1>Квоты Google Antigravity, ошибка 429, прокси и ротация аккаунтов</h1>
+    
+<div class="tldr">
+  <strong>Краткий ответ</strong>
+  В Google Antigravity действуют два независимых ограничивающих окна — <strong>5-часовое</strong> и <strong>недельное</strong>, причём квоты семейств <strong>Gemini</strong> и <strong>Claude</strong> учитываются раздельно. <strong>Antigravity Pool</strong> показывает реальный остаток по каждому окну, строит график расхода и при ошибке <code>429</code> переводит в cooldown только исчерпанное семейство модели, автоматически переключая следующий аккаунт сверху вниз.
+</div>
+
+<h2>Как устроены лимиты Google AI Pro (живые замеры)</h2>
+<ul>
+  <li><strong>Два окна:</strong> 5-часовое (быстрый сброс) и недельное (накопительное). Когда недельное окно доходит до <code>0%</code>, запросы блокируются даже при полном 5-часовом окне.</li>
+  <li><strong>Ориентировочная ёмкость одного аккаунта Google AI Pro</strong> (по живым замерам трафика в Antigravity Pool, значения зависят от модели и кэша): порядка <strong>~17.4M units</strong> на 5-часовое окно и <strong>~43.4M units</strong> на недельное окно.</li>
+  <li><strong>Раздельная блокировка при 429:</strong> если у верхнего аккаунта закончился лимит Gemini, в cooldown уходит только Gemini — модели Claude на этом же аккаунте продолжают работать (и наоборот).</li>
+  <li><strong>Почему «Бонусы Google Flow» (1 000/мес + 50/день) не продлевают лимит Antigravity:</strong> кошельки разделены на стороне Google. Бонусы Flow тратятся только в Google Flow; для overage в Antigravity используются отдельные «ИИ-бонусы» (<code>GOOGLE_ONE_AI</code>), которые по умолчанию заблокированы в Antigravity Pool от случайного списания (с возможностью точечно разрешить их для конкретного локального аккаунта).</li>
+</ul>
+
+<h2>Калькулятор расхода квоты Google AI Pro</h2>
+<div class="calc" id="quota-calc">
+  <p class="muted" style="margin-top:0">Оценочный расчёт на базе замеров относительных весов моделей (ориентир, без учёта кэширования префикса).</p>
+  <label for="calc-model">Профиль модели (относительный вес расхода):</label>
+  <select id="calc-model">
+    <option value="1.0">Базовый (вес 1.0x — повседневная разработка)</option>
+    <option value="2.0">Повышенный (вес 2.0x — сложные задачи и аудит)</option>
+    <option value="6.5">Максимальный (вес 6.5x — тяжёлый оркестратор)</option>
+  </select>
+  <label for="calc-ctx">Средний контекст запроса (тыс. токенов):</label>
+  <input id="calc-ctx" type="number" min="10" max="500" step="10" value="120">
+  <label for="calc-reqs">Запросов в день:</label>
+  <input id="calc-reqs" type="number" min="5" max="1000" step="5" value="80">
+  <div class="calc-out" id="calc-out">Расчёт…</div>
+</div>
+<script>
+(function () {
+  var m = document.getElementById('calc-model');
+  var c = document.getElementById('calc-ctx');
+  var r = document.getElementById('calc-reqs');
+  var out = document.getElementById('calc-out');
+  function upd() {
+    var w = parseFloat(m.value) || 1;
+    var ctx = Math.max(10, Math.min(500, parseFloat(c.value) || 120));
+    var reqs = Math.max(1, Math.min(2000, parseFloat(r.value) || 80));
+    var dailyUnits = reqs * ctx * 1000 * w * 0.35;
+    var weeklyUnits = dailyUnits * 5;
+    var pct5h = Math.min(999, (dailyUnits / 2 / 17400000) * 100);
+    var accs = Math.max(1, Math.ceil(weeklyUnits / 43400000));
+    out.textContent = 'Оценка за 5ч (половина дня): ~' + pct5h.toFixed(0) + '% одного PRO · За 5 рабочих дней: ~' + (weeklyUnits / 1e6).toFixed(1) + 'M units · Рекомендуемый пул: от ' + accs + ' PRO-аккаунт(ов).';
+  }
+  m.addEventListener('change', upd);
+  c.addEventListener('input', upd);
+  r.addEventListener('input', upd);
+  upd();
+})();
+</script>
+
+<h2>Как работает ротация и прокси в Antigravity Pool</h2>
+<ul>
+  <li><strong>Порядок сверху вниз:</strong> пул берёт самый верхний включённый аккаунт без cooldown, а при исчерпании квоты переходит к следующему по списку.</li>
+  <li><strong>Прокси только для приложения:</strong> во вкладке «Система» задаётся локальный прокси — браузер, игры и банковские приложения на ПК продолжают работать напрямую.</li>
+  <li><strong>График расхода и переключений:</strong> вкладка «Журнал» показывает историю замеров квот и реальные переключения между аккаунтами без шума от единичных сетевых таймаутов.</li>
+</ul>
+
+<div class="cta-row">
+  <a class="btn primary" href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/ag-pool-setup.exe">Скачать Antigravity Pool (Windows)</a>
+  <a class="btn" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/android/">Смотреть квоты с Android</a>
+</div>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Antigravity Pool &amp; Pult — независимый сторонний клиентский инструмент. Проект не связан с Google LLC и Anthropic; все товарные знаки принадлежат их правообладателям. Приложение не модифицирует и не патчит бинарные файлы Google Antigravity. Сборки публикуются в официальном репозитории GitHub Releases.</p>
+      <p><a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult">GitHub Repository</a> · <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">Releases</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Security &amp; Ed25519</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

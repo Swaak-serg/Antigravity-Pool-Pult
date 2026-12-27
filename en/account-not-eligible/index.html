@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your current account is not eligible for Antigravity — Root Cause & Fixes</title>
+  <meta name="description" content="Why Google Antigravity shows 'Your current account is not eligible for Antigravity' (UNSUPPORTED_LOCATION in loadCodeAssist) even over a foreign IP, and how to work around regional and quota limits.">
+  <link rel="canonical" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">
+  <link rel="alternate" hreflang="en" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">
+  <link rel="alternate" hreflang="ru" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/account-not-eligible/">
+  <link rel="alternate" hreflang="x-default" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your current account is not eligible for Antigravity — Root Cause & Fixes">
+  <meta property="og:description" content="Why Google Antigravity shows 'Your current account is not eligible for Antigravity' (UNSUPPORTED_LOCATION in loadCodeAssist) even over a foreign IP, and how to work around regional and quota limits.">
+  <meta property="og:url" content="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">
+  <link rel="stylesheet" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Your current account is not eligible for Antigravity: Root Cause and Solutions", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "url": "https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home (EN)", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/en/"}, {"@type": "ListItem", "position": 2, "name": "Account Not Eligible", "item": "https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/"}]}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">Antigravity Pool &amp; Pult</a>
+      <nav class="nav-links" aria-label="Navigation"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">Home</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/account-not-eligible/">Not Eligible Fix</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/">Russian Docs</a><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Security</a><a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">GitHub Releases</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/en/">Home (EN)</a> / <span>Account Not Eligible</span></nav>
+    <h1>“Your current account is not eligible for Antigravity” — Causes &amp; Solutions</h1>
+    
+<div class="tldr">
+  <strong>TL;DR</strong>
+  The error <code>Your current account is not eligible for Antigravity</code> is triggered when Google's <code>POST /v1internal:loadCodeAssist</code> endpoint returns <code>UNSUPPORTED_LOCATION</code> inside <code>ineligibleTiers</code>. Changing your IP alone does not clear it if your Google Account country association is still set to an unsupported region.
+</div>
+
+<h2>Why It Happens</h2>
+<ul>
+  <li><strong>Account country lock:</strong> Google stores a country association per account (check the bottom of <code>policies.google.com/terms</code>). Accounts associated with unsupported regions are rejected even over a US/EU IP.</li>
+  <li><strong>Shared datacenter IPs:</strong> Noisy datacenter or shared anycast IPs frequently trigger <code>VALIDATION_REQUIRED</code> / <code>VERIFY_REQUIRED</code> checks.</li>
+  <li><strong>Plan / tier eligibility:</strong> Free or restricted workspace accounts may appear in <code>ineligibleTiers</code> depending on rollout status.</li>
+</ul>
+
+<h2>Working Options</h2>
+<ol>
+  <li><strong>Request an official Google country association change</strong> if you actually relocated and have a matching payment profile.</li>
+  <li><strong>Use an eligible Google account with per-app proxy routing:</strong> with <strong>Antigravity Pool</strong> on Windows, you route only Antigravity traffic through your chosen proxy, inspect live <code>5h</code> and <code>weekly</code> quotas, and automatically rotate accounts on <code>429</code> / cooldown without tunneling your entire OS.</li>
+  <li><strong>Connect via an external pool key</strong> inside the desktop app if you do not want to manage regional Google accounts manually.</li>
+</ol>
+
+<div class="cta-row">
+  <a class="btn primary" href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/ag-pool-setup.exe">Download for Windows (ag-pool-setup.exe)</a>
+  <a class="btn" href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases/latest/download/agpool.apk">Download Android Remote (agpool.apk)</a>
+  <a class="btn" href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Verify Ed25519 &amp; SHA-256</a>
+</div>
+
+<div class="note">
+  <strong>Transparency note:</strong> Antigravity Pool does not patch or modify Google Antigravity binaries. Operating from unsupported regions or rotating accounts may conflict with Google's Terms of Service.
+</div>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Antigravity Pool &amp; Pult is an independent third-party client project. Not affiliated with, endorsed by, or sponsored by Google LLC or Anthropic. All trademarks belong to their respective owners. The application does not modify or patch Google Antigravity binaries.</p>
+      <p><a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult">GitHub Repository</a> · <a href="https://github.com/Swaak-serg/Antigravity-Pool-Pult/releases">Releases</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/security/">Security &amp; Ed25519</a> · <a href="https://swaak-serg.github.io/Antigravity-Pool-Pult/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>
